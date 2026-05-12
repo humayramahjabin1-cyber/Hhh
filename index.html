@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mahjabin Humayra | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* ================= BACKGROUND ================= */
+
+    .bg{
+      position:fixed;
+      width:100%;
+      height:100%;
+      z-index:-1;
+      overflow:hidden;
+    }
+
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(100px);
+      opacity:0.4;
+      animation:float 8s infinite ease-in-out;
+    }
+
+    .circle1{
+      width:350px;
+      height:350px;
+      background:#2563eb;
+      top:-100px;
+      left:-100px;
+    }
+
+    .circle2{
+      width:300px;
+      height:300px;
+      background:#9333ea;
+      bottom:-100px;
+      right:-100px;
+      animation-delay:2s;
+    }
+
+    .circle3{
+      width:200px;
+      height:200px;
+      background:#ec4899;
+      top:50%;
+      left:40%;
+      animation-delay:4s;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-30px);
+      }
+    }
+
+    /* ================= NAVBAR ================= */
+
+    nav{
+      width:100%;
+      padding:22px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      backdrop-filter:blur(15px);
+      background:rgba(5,8,22,0.6);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo{
+      font-size:1.8rem;
+      font-weight:700;
+      background:linear-gradient(to right,#38bdf8,#818cf8,#c084fc);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:35px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#dbeafe;
+      transition:0.3s;
+      position:relative;
+      font-weight:500;
+    }
+
+    nav ul li a::after{
+      content:'';
+      width:0%;
+      height:2px;
+      background:#60a5fa;
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover::after{
+      width:100%;
+    }
+
+    nav ul li a:hover{
+      color:white;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero{
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:140px 8% 80px;
+    }
+
+    .hero-container{
+      width:100%;
+      max-width:1300px;
+      display:grid;
+      grid-template-columns:1.2fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:50px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.1);
+      color:#cbd5e1;
+      margin-bottom:25px;
+      backdrop-filter:blur(10px);
+    }
+
+    .hero-text h1{
+      font-size:5rem;
+      line-height:1.1;
+      margin-bottom:25px;
+      font-weight:800;
+    }
+
+    .gradient{
+      background:linear-gradient(to right,#38bdf8,#818cf8,#c084fc,#ec4899);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero-text p{
+      color:#cbd5e1;
+      line-height:2;
+      font-size:1.05rem;
+      margin-bottom:20px;
+      max-width:650px;
+    }
+
+    .info{
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      margin-top:30px;
+      margin-bottom:40px;
+    }
+
+    .info-box{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:18px 22px;
+      border-radius:20px;
+      backdrop-filter:blur(10px);
+      min-width:220px;
+    }
+
+    .info-box h3{
+      color:#60a5fa;
+      margin-bottom:8px;
+      font-size:1rem;
+    }
+
+    .info-box p{
+      margin:0;
+      color:white;
+      line-height:1.6;
+    }
+
+    /* ================= BUTTONS ================= */
+
+    .buttons{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .btn{
+      padding:15px 34px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:linear-gradient(to right,#2563eb,#9333ea,#ec4899);
+      color:white;
+      box-shadow:0 10px 30px rgba(147,51,234,0.3);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-5px);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      color:white;
+      backdrop-filter:blur(10px);
+    }
+
+    .btn-secondary:hover{
+      background:white;
+      color:#050816;
+      transform:translateY(-5px);
+    }
+
+    /* ================= CARD ================= */
+
+    .profile-card{
+      position:relative;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:35px;
+      padding:40px;
+      backdrop-filter:blur(20px);
+      box-shadow:0 0 50px rgba(0,0,0,0.35);
+      overflow:hidden;
+    }
+
+    .profile-card::before{
+      content:'';
+      position:absolute;
+      width:250px;
+      height:250px;
+      background:linear-gradient(to right,#2563eb,#9333ea);
+      border-radius:50%;
+      top:-100px;
+      right:-100px;
+      opacity:0.3;
+      filter:blur(20px);
+    }
+
+    .profile-image{
+      width:150px;
+      height:150px;
+      margin:auto;
+      border-radius:50%;
+      background:linear-gradient(to right,#38bdf8,#9333ea,#ec4899);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:3rem;
+      font-weight:700;
+      margin-bottom:30px;
+    }
+
+    .profile-card h2{
+      text-align:center;
+      margin-bottom:25px;
+      font-size:2rem;
+    }
+
+    .card-info{
+      display:flex;
+      justify-content:space-between;
+      padding:14px 0;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      color:#e2e8f0;
+    }
+
+    .card-info span:first-child{
+      color:#60a5fa;
+      font-weight:600;
+    }
+
+    /* ================= SKILLS ================= */
+
+    .skills{
+      padding:80px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:3rem;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#94a3b8;
+    }
+
+    .skill-cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .skill-card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:25px;
+      padding:35px;
+      text-align:center;
+      transition:0.3s;
+      backdrop-filter:blur(12px);
+    }
+
+    .skill-card:hover{
+      transform:translateY(-10px);
+      background:rgba(255,255,255,0.08);
+    }
+
+    .skill-card h3{
+      margin:20px 0 15px;
+      font-size:1.4rem;
+    }
+
+    .skill-card p{
+      color:#cbd5e1;
+      line-height:1.8;
+    }
+
+    .icon{
+      font-size:3rem;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      padding:30px;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.08);
+      color:#94a3b8;
+      margin-top:50px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:980px){
+
+      .hero-container{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text{
+        text-align:center;
+      }
+
+      .hero-text p{
+        margin:auto auto 20px;
+      }
+
+      .info{
+        justify-content:center;
+      }
+
+      .buttons{
+        justify-content:center;
+      }
+
+      .hero-text h1{
+        font-size:3.5rem;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+
+  <div class="bg">
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+  </div>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      Mahjabin
+    </div>
+
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Skills</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-container">
+
+      <!-- LEFT -->
+
+      <div class="hero-text">
+
+        <div class="tag">
+          ✨ Welcome To My GitHub Profile
+        </div>
+
+        <h1>
+          Hi, I'm <br>
+          <span class="gradient">
+            Mahjabin Humayra
+          </span>
+        </h1>
+
+        <p>
+          I am a passionate and creative Cloud Computing student at Kyungdong University who enjoys building modern digital experiences and exploring innovative technologies.
+        </p>
+
+        <p>
+          My interests include web development, cloud infrastructure, UI/UX design, and creating beautiful responsive websites with interactive user experiences.
+        </p>
+
+        <p>
+          I love learning new technologies, improving my skills, and turning creative ideas into meaningful digital projects that combine design and functionality.
+        </p>
+
+        <div class="info">
+
+          <div class="info-box">
+            <h3>🎓 University</h3>
+            <p>Kyungdong University</p>
+          </div>
+
+          <div class="info-box">
+            <h3>☁️ Department</h3>
+            <p>Cloud Computing</p>
+          </div>
+
+          <div class="info-box">
+            <h3>🆔 Student ID</h3>
+            <p>2417105</p>
+          </div>
+
+        </div>
+
+        <div class="buttons">
+
+          <a href="#" class="btn btn-primary">
+            🚀 View Projects
+          </a>
+
+          <a href="#" class="btn btn-secondary">
+            📩 Contact Me
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+
+      <div class="profile-card">
+
+        <div class="profile-image">
+          MH
+        </div>
+
+        <h2>Student Profile</h2>
+
+        <div class="card-info">
+          <span>Name</span>
+          <span>Mahjabin Humayra</span>
+        </div>
+
+        <div class="card-info">
+          <span>ID</span>
+          <span>2417105</span>
+        </div>
+
+        <div class="card-info">
+          <span>University</span>
+          <span>Kyungdong University</span>
+        </div>
+
+        <div class="card-info">
+          <span>Department</span>
+          <span>Cloud Computing</span>
+        </div>
+
+        <div class="card-info">
+          <span>Goal</span>
+          <span>Future Cloud Engineer</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section class="skills">
+
+    <div class="section-title">
+
+      <h2>My Expertise</h2>
+
+      <p>
+        Technologies and fields I am passionate about.
+      </p>
+
+    </div>
+
+    <div class="skill-cards">
+
+      <div class="skill-card">
+        <div class="icon">🌐</div>
+        <h3>Web Development</h3>
+        <p>
+          Creating modern and responsive websites with clean and interactive designs.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <div class="icon">☁️</div>
+        <h3>Cloud Computing</h3>
+        <p>
+          Learning cloud technologies and scalable infrastructure solutions.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <div class="icon">🎨</div>
+        <h3>UI / UX Design</h3>
+        <p>
+          Designing beautiful and user-friendly interfaces with modern aesthetics.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <div class="icon">💻</div>
+        <h3>Programming</h3>
+        <p>
+          Exploring programming concepts and continuously improving development skills.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Mahjabin Humayra • Designed with 💜
+  </footer>
+
+</body>
+</html>
